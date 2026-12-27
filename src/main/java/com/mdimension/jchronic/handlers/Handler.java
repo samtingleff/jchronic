@@ -331,9 +331,11 @@ public class Handler {
 //      }
 //      /** SUPER HACK MODE FOR TIMES **/
 
-      options.setNow(outerSpan.getBeginCalendar());
-      Span time = getAnchor(dealiasAndDisambiguateTimes(timeTokens, options), options);
-      return time;
+      // The day is already resolved. Looking backwards from midnight would select yesterday.
+      Options timeOptions = new Options(PointerType.NONE, dayStart, options.isGuess(), options.getAmbiguousTimeRange());
+      timeOptions.setDebug(options.isDebug());
+      timeOptions.setCompatibilityMode(options.isCompatibilityMode());
+      return getAnchor(dealiasAndDisambiguateTimes(timeTokens, timeOptions), timeOptions);
     }
     return outerSpan;
   }

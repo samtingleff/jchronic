@@ -31,6 +31,19 @@ public class ParserTest {
   }
 
   @Test
+  public void test_explicit_date_with_time() {
+    Calendar now = Time.construct(2014, 3, 13);
+    for (Pointer.PointerType context : Pointer.PointerType.values()) {
+      Options options = new Options(context, now, false, 6);
+      assertEquals(Time.construct(2014, 3, 10, 19), Chronic.parse("2014-03-10 19:00", options));
+      assertEquals(Time.construct(2014, 3, 10), Chronic.parse("2014-03-10 00:00", options));
+      assertEquals(Time.construct(2014, 3, 10, 19), Chronic.parse("2014-03-10 7pm", options));
+      Assert.assertSame(now, options.getNow());
+      Assert.assertEquals(context, options.getContext());
+    }
+  }
+
+  @Test
   public void test_parse_guess_dates() {
     // rm_sd
 
